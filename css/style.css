@@ -1,0 +1,18 @@
+/* ===================================
+   HYDROCONTROL IoT - Main Design System
+   Cascade Ebb & Flow Dashboard
+   =================================== */
+
+/* Import core variables and theme support */
+@import url('variables.css');
+
+/* Import shell layout (Sidebar, Topbar, Main Content Grids) */
+@import url('layout/shell.css');
+
+/* Import components (Cards, Toggles, Buttons, Alerts, Shimmer) */
+@import url('components/ui.css');
+@import url('components/hydro.css');
+
+/* Import page-specific styles */
+@import url('pages/dashboard.css');
+@import url('pages/secondary.css');

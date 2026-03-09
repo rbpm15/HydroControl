@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard de monitoreo y control para sistema hidropónico IoT de flujo y reflujo en cascada">
+  <title>HydroControl IoT - Dashboard Hidropónico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>🌿</text></svg>">
+</head>
+<body>
+  <div id="app">
+    <!-- Sidebar -->
+    <nav id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <span class="material-icons-round">water_drop</span>
+        </div>
+        <span class="brand-text">HydroControl</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#/" class="nav-link active" data-page="dashboard" id="nav-dashboard">
+          <span class="material-icons-round">home</span><span class="nav-text">Inicio</span>
+        </a></li>
+        <li><a href="#/sensors" class="nav-link" data-page="sensors" id="nav-sensors">
+          <span class="material-icons-round">sensors</span><span class="nav-text">Sensores</span>
+        </a></li>
+        <li><a href="#/valves" class="nav-link" data-page="valves" id="nav-valves">
+          <span class="material-icons-round">valve</span><span class="nav-text">Válvulas & Bomba</span>
+        </a></li>
+        <li><a href="#/timers" class="nav-link" data-page="timers" id="nav-timers">
+          <span class="material-icons-round">timer</span><span class="nav-text">Temporizadores</span>
+        </a></li>
+        <li><a href="#/history" class="nav-link" data-page="history" id="nav-history">
+          <span class="material-icons-round">show_chart</span><span class="nav-text">Historial</span>
+        </a></li>
+        <li><a href="#/settings" class="nav-link" data-page="settings" id="nav-settings">
+          <span class="material-icons-round">settings</span><span class="nav-text">Configuración</span>
+        </a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <div class="connection-status" id="connection-status" style="margin-bottom: var(--space-md);">
+          <span class="status-dot connected"></span>
+          <span class="status-text">Simulación Activa</span>
+        </div>
+        <button class="theme-toggle" id="theme-toggle">
+          <span class="material-icons-round" id="theme-icon">light_mode</span>
+          <span id="theme-text">Modo Claro</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content" class="main-content">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle">
+          <span class="material-icons-round">menu</span>
+        </button>
+        <div class="topbar-title">
+          <h1 id="page-title">Cascade Ebb and Flow Hydroponic System</h1>
+          <p class="topbar-subtitle">Sistema Hidropónico en Cascada</p>
+        </div>
+        <div class="topbar-right">
+          <div class="clock" id="clock">--:--:--</div>
+          <div class="user-avatar" id="user-avatar">
+            <span class="material-icons-round">person</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Container -->
+      <div id="page-container" class="page-container">
+        <!-- Pages are rendered here by the router -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Audio for alerts -->
+  <audio id="alert-sound" preload="auto">
+    <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=" type="audio/wav">
+  </audio>
+
+  <!-- Scripts -->
+  <script src="js/simulator.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/pages/dashboard.js"></script>
+  <script src="js/pages/sensors.js"></script>
+  <script src="js/pages/valves.js"></script>
+  <script src="js/pages/timers.js"></script>
+  <script src="js/pages/history.js"></script>
+  <script src="js/pages/settings.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

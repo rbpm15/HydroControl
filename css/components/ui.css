@@ -1,0 +1,342 @@
+/* ===================================
+   Components (Buttons, Toggles, Cards, Alerts, Gauges)
+   =================================== */
+
+/* ── Status Banner ── */
+.status-banner {
+  background: linear-gradient(135deg, var(--primary-600), var(--primary-500));
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-lg);
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: white;
+  letter-spacing: 0.5px;
+  margin-bottom: var(--space-lg);
+  box-shadow: var(--shadow-glow);
+  animation: banner-glow 3s ease-in-out infinite;
+}
+
+@keyframes banner-glow {
+  0%, 100% { box-shadow: var(--shadow-glow); }
+  50% { box-shadow: var(--shadow-glow-strong); }
+}
+
+/* ── Form Inputs ── */
+.timer-input {
+  flex: 1;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family);
+  font-size: 0.9rem;
+  transition: all var(--transition-fast);
+}
+
+.timer-input:focus {
+  outline: none;
+  border-color: var(--primary-400);
+  box-shadow: 0 0 0 2px rgba(34, 184, 184, 0.2);
+}
+
+.timer-input:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.timer-unit {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  min-width: 30px;
+}
+
+/* ── Buttons ── */
+.save-btn {
+  padding: var(--space-sm) var(--space-xl);
+  background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  margin-top: var(--space-md);
+}
+
+.save-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow-strong);
+}
+
+.save-btn:active {
+  transform: translateY(0);
+}
+
+.chart-btn {
+  padding: var(--space-xs) var(--space-md);
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  font-family: var(--font-family);
+  font-size: 0.8rem;
+  transition: all var(--transition-fast);
+}
+
+.chart-btn:hover, .chart-btn.active {
+  background: var(--primary-600);
+  border-color: var(--primary-400);
+  color: white;
+}
+
+/* ── Mode Badge ── */
+.mode-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 3px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.mode-badge.auto {
+  background: rgba(34, 197, 94, 0.2);
+  color: var(--status-ok);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.mode-badge.manual {
+  background: rgba(245, 158, 11, 0.2);
+  color: var(--status-warning);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+/* ── Empty State ── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.empty-state .material-icons-round {
+  font-size: 48px;
+  margin-bottom: var(--space-md);
+  opacity: 0.5;
+}
+
+/* ── Loading Shimmer ── */
+.shimmer {
+  background: linear-gradient(90deg,
+    var(--bg-card) 25%,
+    rgba(34, 184, 184, 0.08) 50%,
+    var(--bg-card) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Toggle Switch ── */
+.toggle-switch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-track {
+  width: 52px;
+  height: 28px;
+  background: var(--toggle-track-bg);
+  border-radius: var(--radius-full);
+  position: relative;
+  transition: background var(--transition-fast);
+  border: 1px solid var(--border-subtle);
+}
+
+.toggle-track.active {
+  background: linear-gradient(135deg, var(--primary-500), var(--accent-500));
+  border-color: var(--primary-400);
+}
+
+.toggle-thumb {
+  width: 22px;
+  height: 22px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  transition: transform var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+.toggle-track.active .toggle-thumb {
+  transform: translateX(24px);
+}
+
+.toggle-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.toggle-status {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ── Notifications Panel ── */
+.notifications-panel {
+  max-height: 280px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.alert-card {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  animation: slideIn 0.3s ease;
+  border-left: 3px solid;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.alert-card.info {
+  background: rgba(6, 182, 212, 0.1);
+  border-color: var(--status-info);
+  color: var(--status-info);
+}
+
+.alert-card.warning {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: var(--status-warning);
+  color: var(--status-warning);
+}
+
+.alert-card.error {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: var(--status-error);
+  color: var(--status-error);
+}
+
+.alert-card.critical {
+  background: rgba(220, 38, 38, 0.15);
+  border-color: var(--status-critical);
+  color: var(--status-error);
+  animation: slideIn 0.3s ease, critical-flash 2s infinite;
+}
+
+@keyframes critical-flash {
+  0%, 100% { background: rgba(220, 38, 38, 0.15); }
+  50% { background: rgba(220, 38, 38, 0.25); }
+}
+
+.alert-icon {
+  flex-shrink: 0;
+  font-size: 16px;
+  margin-top: 1px;
+}
+
+.alert-message {
+  flex: 1;
+}
+
+.alert-time {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+/* ── Gauge Component ── */
+.gauge-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.gauge-svg {
+  width: 90px;
+  height: 90px;
+  transform: rotate(-90deg);
+}
+
+.gauge-bg {
+  fill: none;
+  stroke: rgba(34, 184, 184, 0.15);
+  stroke-width: 8;
+}
+
+.gauge-fill {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s ease, stroke var(--transition-normal);
+}
+
+.gauge-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: -4px;
+}
+
+.gauge-unit {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.gauge-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-align: center;
+}
+
+.gauge-lg .gauge-svg {
+  width: 120px;
+  height: 120px;
+}
+
+.gauge-lg .gauge-value {
+  font-size: 1.8rem;
+}
+
+.sensor-range {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: var(--space-xs);
+  width: 100%;
+}
